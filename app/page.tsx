@@ -24,7 +24,7 @@ export default function Home() {
 
   const current = photos[decisions.length];
   const finished = decisions.length >= photos.length;
-  const savedPhotos = decisions.filter((item) => item.pick !== 'skip');
+  const savedPhotos = decisions.filter((item) => item.pick === 'best');
 
   function choose(pick: Pick) {
     if (!current) return;
@@ -56,7 +56,7 @@ export default function Home() {
       {showAlbum ? (
         <section className="album-view">
           <div className="album-heading"><div><p className="eyebrow">MY COLLECTION</p><h1>わたしのウォンヒ</h1><p>{savedPhotos.length}枚の写真を保存しました</p></div><button className="close-album" onClick={() => setShowAlbum(false)}>ピックに戻る</button></div>
-          {savedPhotos.length ? <div className="photo-grid">{savedPhotos.map((item) => <figure key={item.photo} className={item.pick === 'best' ? 'best-photo' : ''}><Image src={photos[item.photo].src} alt={photos[item.photo].alt} fill sizes="(max-width: 600px) 50vw, 260px" />{item.pick === 'best' && <figcaption>BEST ♡</figcaption>}</figure>)}</div> : <div className="empty-album"><span>♡</span><h2>まだ写真がありません</h2><p>右か上にスワイプして、好きな写真を集めよう。</p></div>}
+          {savedPhotos.length ? <div className="photo-grid">{savedPhotos.map((item) => <figure key={item.photo} className="best-photo"><Image src={photos[item.photo].src} alt={photos[item.photo].alt} fill sizes="(max-width: 600px) 50vw, 260px" /><figcaption>保存済み ♡</figcaption></figure>)}</div> : <div className="empty-album"><span>♡</span><h2>まだ写真がありません</h2><p>上にスワイプして、残したい写真を保存しよう。</p></div>}
         </section>
       ) : (
         <section className="picker-view">
@@ -66,13 +66,13 @@ export default function Home() {
               {photos.slice(decisions.length + 1, decisions.length + 3).reverse().map((photo, index) => <div className={`photo-card back-card back-${index}`} key={photo.id}><Image src={photo.src} alt="" fill sizes="440px" /></div>)}
               <div className={`photo-card active-card ${dragging ? 'dragging' : ''}`} style={{ transform: `translate3d(${drag.x}px, ${drag.y}px, 0) rotate(${tilt}deg)` }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
                 <Image src={current.src} alt={current.alt} fill priority sizes="(max-width: 600px) 86vw, 440px" draggable={false} />
-                <span className="swipe-stamp stamp-skip" style={{ opacity: skipOpacity }}>SKIP</span><span className="swipe-stamp stamp-keep" style={{ opacity: keepOpacity }}>KEEP ♡</span><span className="swipe-stamp stamp-best" style={{ opacity: bestOpacity }}>BEST ♡</span>
+                <span className="swipe-stamp stamp-skip" style={{ opacity: skipOpacity }}>好きじゃない</span><span className="swipe-stamp stamp-keep" style={{ opacity: keepOpacity }}>好き ♡</span><span className="swipe-stamp stamp-best" style={{ opacity: bestOpacity }}>保存 ♡</span>
                 <div className="card-caption"><span>WONHEE</span><small>MY FAVORITE MOMENT</small></div>
               </div>
             </div>
           ) : <div className="finish-card"><span className="finish-heart">♡</span><p className="eyebrow">ALL PICKED!</p><h2>今日の推しが<br />決まりました</h2><p>{savedPhotos.length}枚をアルバムに保存しました。</p><button onClick={() => setShowAlbum(true)}>アルバムを見る</button><button className="text-button" onClick={reset}>もう一度選ぶ</button></div>}
-          <div className="controls" aria-label="写真を選ぶ"><button className="control undo" onClick={undo} disabled={!decisions.length} aria-label="ひとつ戻る">↶</button><button className="control skip" onClick={() => choose('skip')} disabled={finished} aria-label="見送る">×</button><button className="control best" onClick={() => choose('best')} disabled={finished} aria-label="ベストにする">★</button><button className="control keep" onClick={() => choose('keep')} disabled={finished} aria-label="保存する">♡</button></div>
-          <div className="hints"><span>← SKIP</span><span>↑ BEST</span><span>KEEP →</span></div>
+          <div className="controls" aria-label="写真を選ぶ"><button className="control undo" onClick={undo} disabled={!decisions.length} aria-label="ひとつ戻る">↶</button><button className="control skip" onClick={() => choose('skip')} disabled={finished} aria-label="好きじゃない">×</button><button className="control best" onClick={() => choose('best')} disabled={finished} aria-label="保存する">⇧</button><button className="control keep" onClick={() => choose('keep')} disabled={finished} aria-label="好き">♡</button></div>
+          <div className="hints"><span>← 好きじゃない</span><span>↑ 保存</span><span>好き →</span></div>
         </section>
       )}
       <footer>FOR PERSONAL FAN USE · PHOTOS STAY IN THIS EXPERIENCE</footer>
