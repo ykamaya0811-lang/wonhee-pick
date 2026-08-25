@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 type Pick = 'keep' | 'best' | 'skip';
 type Decision = { photo: number; pick: Pick };
-const photos = Array.from({ length: 12 }, (_, index) => ({ id: index, src: `/wonhee-${String(index + 1).padStart(2, '0')}.png`, alt: `ウォンヒの写真 ${index + 1}` }));
+const photos = Array.from({ length: 50 }, (_, index) => ({ id: index, src: `/wonhee-${String(index + 1).padStart(2, '0')}.${index < 12 ? 'png' : 'jpg'}`, alt: `ウォンヒの写真 ${index + 1}` }));
 
 export default function Home() {
   const [decisions, setDecisions] = useState<Decision[]>([]);

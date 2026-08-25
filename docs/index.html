@@ -12,7 +12,7 @@
   <header class="top"><button class="brand" id="home"><span class="logo">W</span>WONHEE PICK</button><button class="albumBtn" id="albumBtn"><i>♡</i> ALBUM <b id="savedCount">0</b></button></header>
   <main id="app"></main><footer>FOR PERSONAL FAN USE · PHOTOS STAY IN THIS EXPERIENCE</footer>
   <script>
-    const photos=Array.from({length:12},(_,i)=>({id:i,src:`assets/wonhee-${String(i+1).padStart(2,'0')}.png`}));
+    const photos=Array.from({length:50},(_,i)=>({id:i,src:`assets/wonhee-${String(i+1).padStart(2,'0')}.${i<12?'png':'jpg'}`}));
     let decisions=[];try{decisions=JSON.parse(localStorage.getItem('wonhee-pick-decisions')||'[]')}catch{};if(!Array.isArray(decisions))decisions=[];
     let album=false,drag={x:0,y:0},start={x:0,y:0},dragging=false,busy=false;const app=document.querySelector('#app');
     const saved=()=>decisions.filter(x=>x.pick!=='skip');const store=()=>{localStorage.setItem('wonhee-pick-decisions',JSON.stringify(decisions));document.querySelector('#savedCount').textContent=saved().length};
